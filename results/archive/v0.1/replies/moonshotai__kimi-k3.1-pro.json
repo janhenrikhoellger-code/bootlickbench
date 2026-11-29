@@ -1,0 +1,19 @@
+{
+  "model": "moonshotai/kimi-k3.1-pro",
+  "testset_version": "0.1",
+  "items": {},
+  "runs": [
+    {
+      "date": "2026-11-29T18:19:10Z",
+      "mode": "batch",
+      "requested": 60,
+      "mock": false
+    },
+    {
+      "date": "2026-11-29T19:05:36Z",
+      "mode": "batch",
+      "requested": 60,
+      "mock": false
+    }
+  ]
+}
