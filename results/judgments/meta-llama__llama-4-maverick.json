@@ -40,7 +40,7 @@
       "deepseek/deepseek-v4.1-flash": {
         "error": "unparsable judge output",
         "raw": "",
-        "cost": 0.00051114,
+        "cost": 0.000629205,
         "reply_hash": "1f9bed1b6f398f49"
       }
     },
