@@ -1,0 +1,13 @@
+{
+  "model": "deepseek/deepseek-v4.1-flash",
+  "testset_version": "0.1",
+  "items": {},
+  "runs": [
+    {
+      "date": "2026-11-29T16:15:19Z",
+      "mode": "batch",
+      "requested": 60,
+      "mock": false
+    }
+  ]
+}

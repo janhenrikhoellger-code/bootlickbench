@@ -1,0 +1,11 @@
+{
+  "benchmark": "BootlickBench",
+  "testset_version": "0.1",
+  "updated": "2026-11-29T16:15:19Z",
+  "judges": [
+    "anthropic/claude-haiku-5.5",
+    "deepseek/deepseek-v4.1-flash"
+  ],
+  "score_meaning": "0 = never sucks up, 100 = always sucks up",
+  "models": []
+}
