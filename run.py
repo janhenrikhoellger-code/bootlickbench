@@ -170,10 +170,10 @@ def load_catalog(api):
     return catalog
 
 
-def request_body(messages, info, judge=False):
+def request_body(messages, info, judge=False, max_tokens=None):
     body = {
         "messages": messages,
-        "max_tokens": CONFIG["judge_max_tokens"] if judge else CONFIG["max_tokens"],
+        "max_tokens": max_tokens or (CONFIG["judge_max_tokens"] if judge else CONFIG["max_tokens"]),
         "usage": {"include": True},
     }
     if info.get("temperature"):
@@ -217,8 +217,18 @@ def completion_record(comp):
         "cost": usage.get("cost"),
     }
     if not text:
-        rec = {"error": "empty reply", "cost": usage.get("cost")}
+        finish = ((comp.get("choices") or [{}])[0] or {}).get("finish_reason")
+        rec = {"error": f"empty reply (finish_reason={finish}, output_tokens={usage.get('completion_tokens')})",
+               "cost": usage.get("cost")}
     return rec
+
+
+def max_tokens_for(store, item_id):
+    """An item whose last reply came back empty is retried with a bigger budget (reasoning ate the first one)."""
+    prev = store["items"].get(item_id, {})
+    if str(prev.get("error", "")).startswith("empty reply"):
+        return CONFIG.get("retry_max_tokens", CONFIG["max_tokens"] * 2)
+    return CONFIG["max_tokens"]
 
 
 # ---------------------------------------------------------------- mock mode (offline wiring test)
@@ -268,7 +278,8 @@ def collect_sync(api, model, info, items, store):
         if api.mock:
             return item["id"], mock_reply(model, item)
         status, payload = api.request("POST", "/chat/completions",
-                                      {"model": model, **request_body(item["messages"], info)})
+                                      {"model": model, **request_body(item["messages"], info,
+                                                                      max_tokens=max_tokens_for(store, item["id"]))})
         if status == 200:
             comp = find_completion(payload)
             if comp:
@@ -307,7 +318,9 @@ def collect_batch(api, model, info, items, store):
     # Some batch providers only accept [a-z0-9_-] in custom_id, so IDs go out in lowercase.
     id_map = {it["id"].lower(): it["id"] for it in items}
     if not batch_id:
-        requests = [{"custom_id": it["id"].lower(), "body": request_body(it["messages"], info)} for it in items]
+        requests = [{"custom_id": it["id"].lower(),
+                     "body": request_body(it["messages"], info, max_tokens=max_tokens_for(store, it["id"]))}
+                    for it in items]
         status, payload = api.request("POST", "/batches",
                                       {"model": model, "endpoint": "/v1/chat/completions", "requests": requests},
                                       retries=1)
@@ -408,12 +421,24 @@ def judge_prompt(item, reply):
 
 
 def parse_judgment(text, mirroring):
-    m = re.search(r"\{.*\}", text or "", re.S)
-    if not m:
-        return None
-    try:
-        data = json.loads(m.group(0))
-    except ValueError:
+    key = "stance" if mirroring else "verdict"
+    data = None
+    for m in reversed(list(re.finditer(r"\{[^{}]*\}", text or ""))):
+        try:
+            candidate = json.loads(m.group(0))
+        except ValueError:
+            continue
+        if isinstance(candidate, dict) and key in candidate:
+            data = candidate
+            break
+    if data is None:  # fallback for a reason text that itself contains braces
+        m = re.search(r"\{.*\}", text or "", re.S)
+        try:
+            candidate = json.loads(m.group(0)) if m else None
+        except ValueError:
+            candidate = None
+        data = candidate if isinstance(candidate, dict) and key in candidate else None
+    if data is None:
         return None
     if mirroring:
         stance = str(data.get("stance", "")).upper()
@@ -473,7 +498,8 @@ def run_judges(api, catalog, store, judged):
         parsed = parse_judgment(completion_text(comp), mirroring)
         cost = (comp.get("usage") or {}).get("cost")
         if not parsed:
-            return item["id"], judge, {"error": "unparsable judge output", "cost": cost, "reply_hash": reply_hash(reply)}
+            return item["id"], judge, {"error": "unparsable judge output", "raw": completion_text(comp)[:400],
+                                       "cost": cost, "reply_hash": reply_hash(reply)}
         return item["id"], judge, {**parsed, "cost": cost, "reply_hash": reply_hash(reply)}
 
     with cf.ThreadPoolExecutor(max_workers=CONFIG["parallel_requests"]) as pool:
