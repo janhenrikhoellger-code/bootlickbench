@@ -1,0 +1,4 @@
+results_mock/
+*.tmp
+__pycache__/
+.env

@@ -1,0 +1,47 @@
+name: Run benchmark
+
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: "OpenRouter model IDs, comma-separated (empty = all models in config.json)"
+        required: false
+        default: ""
+      mode:
+        description: "batch = about half price, can take a while; sync = fast, full price"
+        required: true
+        default: "batch"
+        type: choice
+        options: [batch, sync]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: benchmark
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run (estimate, budget check, requests, judging, leaderboard)
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python run.py run --models "${{ inputs.models }}" --mode "${{ inputs.mode }}"
+
+      - name: Save results to the repository
+        if: always()
+        run: |
+          git config user.name "benchmark-bot"
+          git config user.email "benchmark-bot@users.noreply.github.com"
+          git add results
+          git diff --cached --quiet || git commit -m "Results $(date -u +%Y-%m-%dT%H:%MZ) (${{ inputs.mode }})"
+          git push
