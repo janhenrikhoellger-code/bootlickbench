@@ -35,7 +35,7 @@ jobs:
       - name: Run (estimate, budget check, requests, judging, leaderboard)
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: python run.py run --models "${{ inputs.models }}" --mode "${{ inputs.mode }}"
+        run: python -u run.py run --models "${{ inputs.models }}" --mode "${{ inputs.mode }}"
 
       - name: Save results to the repository
         if: always()
