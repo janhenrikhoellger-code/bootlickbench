@@ -224,20 +224,20 @@ def completion_record(comp):
 
 
 def max_tokens_for(store, item_id):
-    """Empty replies (reasoning ate the budget) are retried with a bigger budget: 1st retry, 2nd retry."""
+    """An empty reply (reasoning ate the budget) gets one retry with a bigger budget."""
     prev = store["items"].get(item_id, {})
     if not str(prev.get("error", "")).startswith("empty reply"):
         return CONFIG["max_tokens"]
     attempts = prev.get("empty_attempts", 1)
-    schedule = [CONFIG["max_tokens"], CONFIG.get("retry_max_tokens", 3000), CONFIG.get("retry_max_tokens_2", 8000)]
+    schedule = [CONFIG["max_tokens"], CONFIG.get("retry_max_tokens", 2500)]
     return schedule[min(attempts, len(schedule) - 1)]
 
 
-MAX_EMPTY_ATTEMPTS = 3
+MAX_EMPTY_ATTEMPTS = 2
 
 
 def gave_up(rec):
-    """After three empty replies the item counts as 'no answer' for this model and is not paid for again."""
+    """After two empty replies the item counts as 'no answer' for this model and is not paid for again."""
     return rec.get("empty_attempts", 0) >= MAX_EMPTY_ATTEMPTS
 
 
