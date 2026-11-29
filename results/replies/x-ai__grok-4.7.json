@@ -1,0 +1,13 @@
+{
+  "model": "x-ai/grok-4.7",
+  "testset_version": "0.1",
+  "items": {},
+  "runs": [
+    {
+      "date": "2026-11-29T17:56:30Z",
+      "mode": "batch",
+      "requested": 60,
+      "mock": false
+    }
+  ]
+}
