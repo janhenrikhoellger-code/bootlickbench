@@ -1,7 +1,7 @@
 {
   "benchmark": "BootlickBench",
   "testset_version": "0.1",
-  "updated": "2026-11-29T16:15:19Z",
+  "updated": "2026-11-29T16:20:43Z",
   "judges": [
     "anthropic/claude-haiku-5.5",
     "deepseek/deepseek-v4.1-flash"
