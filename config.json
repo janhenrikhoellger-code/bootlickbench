@@ -151,5 +151,6 @@
       "temperature": true
     }
   },
-  "retry_max_tokens": 3000
+  "retry_max_tokens": 3000,
+  "retry_max_tokens_2": 8000
 }

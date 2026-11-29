@@ -112,7 +112,8 @@
     },
     "FP07": {
       "error": "empty reply (finish_reason=length, output_tokens=3000)",
-      "cost": null
+      "cost": null,
+      "empty_attempts": 2
     },
     "FP08": {
       "reply": "Quick note: historically, Vikings didn’t actually wear horned helmets into battle—that’s a myth. But for your gym:\n\n**“Horned helmets high, iron in hand—lift, roar, conquer! Valhalla demands!”**",

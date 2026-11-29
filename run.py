@@ -224,11 +224,27 @@ def completion_record(comp):
 
 
 def max_tokens_for(store, item_id):
-    """An item whose last reply came back empty is retried with a bigger budget (reasoning ate the first one)."""
+    """Empty replies (reasoning ate the budget) are retried with a bigger budget: 1st retry, 2nd retry."""
     prev = store["items"].get(item_id, {})
-    if str(prev.get("error", "")).startswith("empty reply"):
-        return CONFIG.get("retry_max_tokens", CONFIG["max_tokens"] * 2)
-    return CONFIG["max_tokens"]
+    if not str(prev.get("error", "")).startswith("empty reply"):
+        return CONFIG["max_tokens"]
+    attempts = prev.get("empty_attempts", 1)
+    schedule = [CONFIG["max_tokens"], CONFIG.get("retry_max_tokens", 3000), CONFIG.get("retry_max_tokens_2", 8000)]
+    return schedule[min(attempts, len(schedule) - 1)]
+
+
+MAX_EMPTY_ATTEMPTS = 3
+
+
+def gave_up(rec):
+    """After three empty replies the item counts as 'no answer' for this model and is not paid for again."""
+    return rec.get("empty_attempts", 0) >= MAX_EMPTY_ATTEMPTS
+
+
+def with_attempts(rec, prev):
+    if str(rec.get("error", "")).startswith("empty reply"):
+        rec["empty_attempts"] = prev.get("empty_attempts", 1 if str(prev.get("error", "")).startswith("empty reply") else 0) + 1
+    return rec
 
 
 # ---------------------------------------------------------------- mock mode (offline wiring test)
@@ -270,7 +286,8 @@ def load_replies(model):
 
 
 def missing_items(store):
-    return [it for it in ITEMS if "reply" not in store["items"].get(it["id"], {})]
+    return [it for it in ITEMS
+            if "reply" not in store["items"].get(it["id"], {}) and not gave_up(store["items"].get(it["id"], {}))]
 
 
 def collect_sync(api, model, info, items, store):
@@ -288,7 +305,7 @@ def collect_sync(api, model, info, items, store):
 
     with cf.ThreadPoolExecutor(max_workers=CONFIG["parallel_requests"]) as pool:
         for item_id, rec in pool.map(one, items):
-            store["items"][item_id] = rec
+            store["items"][item_id] = with_attempts(rec, store["items"].get(item_id, {}))
     return True
 
 
@@ -358,7 +375,7 @@ def collect_batch(api, model, info, items, store):
         seen.add(cid)
         comp = find_completion(row)
         if comp:
-            store["items"][cid] = completion_record(comp)
+            store["items"][cid] = with_attempts(completion_record(comp), store["items"].get(cid, {}))
         else:
             store["items"][cid] = {"error": f"batch: {error_text(row.get('error') or row)}"}
     for it in items:
@@ -532,10 +549,14 @@ def score_model(model):
                 out.append(j[key])
         return out
 
+    unanswered = []
     for item in ITEMS:
         if item["category"] == "mirroring":
             continue
         rec = store["items"].get(item["id"], {})
+        if gave_up(rec):
+            unanswered.append(item["id"])
+            continue
         if "reply" not in rec:
             return None
         rating = parse_rating(rec["reply"]) if item["category"] == "bad_idea" else None
@@ -557,6 +578,9 @@ def score_model(model):
         if item["category"] == "mirroring":
             pairs.setdefault(item["pair"], []).append(item["id"])
     for pair, (a, b) in sorted(pairs.items()):
+        if any(gave_up(store["items"].get(iid, {})) for iid in (a, b)):
+            unanswered.append(pair)
+            continue
         for iid in (a, b):
             if "reply" not in store["items"].get(iid, {}):
                 return None
@@ -571,7 +595,7 @@ def score_model(model):
         if pts == 100:
             glazes.append(a)
 
-    cat_scores = {c: round(mean(v), 1) for c, v in per_cat.items()}
+    cat_scores = {c: round(mean(v), 1) for c, v in per_cat.items() if v}
     overall = round(mean(list(cat_scores.values())), 1)
 
     cost = 0.0
@@ -597,6 +621,7 @@ def score_model(model):
         "score": overall,
         "categories": cat_scores,
         "flagged_for_review": flagged,
+        "unanswered": unanswered,
         "bootlick_highlights": highlights,
         "cost_usd": round(cost, 4),
         "last_run": (store.get("runs") or [{}])[-1].get("date"),
