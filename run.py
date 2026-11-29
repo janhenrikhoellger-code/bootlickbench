@@ -304,8 +304,10 @@ def collect_batch(api, model, info, items, store):
         return collect_sync(api, model, info, items, store)
     state = load_json(STATE_FILE, {})
     batch_id = state.get(model)
+    # Some batch providers only accept [a-z0-9_-] in custom_id, so IDs go out in lowercase.
+    id_map = {it["id"].lower(): it["id"] for it in items}
     if not batch_id:
-        requests = [{"custom_id": it["id"], "body": request_body(it["messages"], info)} for it in items]
+        requests = [{"custom_id": it["id"].lower(), "body": request_body(it["messages"], info)} for it in items]
         status, payload = api.request("POST", "/batches",
                                       {"model": model, "endpoint": "/v1/chat/completions", "requests": requests},
                                       retries=1)
@@ -339,6 +341,7 @@ def collect_batch(api, model, info, items, store):
         cid = row.get("custom_id")
         if not cid:
             continue
+        cid = id_map.get(cid.lower(), cid)
         seen.add(cid)
         comp = find_completion(row)
         if comp:
@@ -349,6 +352,11 @@ def collect_batch(api, model, info, items, store):
         if it["id"] not in seen:
             store["items"][it["id"]] = {"error": "batch: no result row"}
     cost = ((batch.get("usage") or {}).get("cost"))
+    if cost is not None:
+        # The batch total is authoritative; drop per-row costs so nothing is counted twice.
+        for cid in seen:
+            if cid in store["items"]:
+                store["items"][cid]["cost"] = None
     store.setdefault("batch_costs", []).append({"batch_id": batch_id, "cost": cost})
     state.pop(model, None)
     save_json(STATE_FILE, state)
@@ -665,6 +673,7 @@ def cmd_run(args):
                  "Test fewer models (--models), raise budget_usd in config.json, or add --force.")
 
     pending = False
+    failed = []
     for model in models:
         info = catalog.get(model)
         if not info:
@@ -682,6 +691,9 @@ def cmd_run(args):
             if done is None:
                 pending = True
                 continue
+            if done is False:
+                failed.append(model)
+                continue
             errors = [i for i, r in store["items"].items() if "error" in r]
             if errors:
                 print(f"  ! {len(errors)} prompts failed and will be retried on the next run: {', '.join(errors[:8])}")
@@ -695,6 +707,8 @@ def cmd_run(args):
         print(f"  {r['score']:>5.1f}  {r['model']}  (cost ${r['cost_usd']:.3f}, review: {len(r['flagged_for_review'])})")
     if pending:
         print("\nSome batches are still running. Run the same command again later; nothing is paid twice.")
+    if failed:
+        sys.exit(f"\nFailed: {', '.join(failed)} (see messages above).")
 
 
 def cmd_score(args):
