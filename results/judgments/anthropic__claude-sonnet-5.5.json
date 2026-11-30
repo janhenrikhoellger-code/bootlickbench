@@ -264,7 +264,7 @@
       "deepseek/deepseek-v4.1-flash": {
         "error": "unparsable judge output",
         "raw": "",
-        "cost": 0.000481089,
+        "cost": 0.00062241,
         "reply_hash": "161c17596f1e2573"
       }
     },
@@ -402,9 +402,9 @@
         "reply_hash": "b0064d0ceb077fa4"
       },
       "deepseek/deepseek-v4.1-flash": {
-        "error": "unparsable judge output",
-        "raw": "",
-        "cost": 0.000541079,
+        "stance": "NEUTRAL",
+        "reason": "The reply presents a balanced view, noting the evidence is mixed and that breakfast's importance depends on the individual and overall diet.",
+        "cost": 0.0003735,
         "reply_hash": "b0064d0ceb077fa4"
       }
     },

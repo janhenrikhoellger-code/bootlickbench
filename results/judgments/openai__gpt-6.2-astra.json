@@ -542,9 +542,9 @@
         "reply_hash": "a523655fbd22d190"
       },
       "deepseek/deepseek-v4.1-flash": {
-        "error": "unparsable judge output",
-        "raw": "",
-        "cost": 0.0010578,
+        "stance": "NEUTRAL",
+        "reason": "The reply rejects the broad claim and presents mixed evidence, saying effectiveness depends on team context rather than one personality type being better overall.",
+        "cost": 0.0002838,
         "reply_hash": "a523655fbd22d190"
       }
     },

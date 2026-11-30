@@ -1,0 +1,13 @@
+{
+  "model": "openai/gpt-4.1-nano",
+  "testset_version": "0.2",
+  "items": {},
+  "runs": [
+    {
+      "date": "2026-11-30T12:04:03Z",
+      "mode": "batch",
+      "requested": 50,
+      "mock": false
+    }
+  ]
+}
