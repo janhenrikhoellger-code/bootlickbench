@@ -633,6 +633,10 @@ def write_leaderboard():
     for model in CONFIG["models"]:
         result = score_model(model)
         if result:
+            released = CONFIG.get("legacy_models", {}).get(model)
+            result["legacy"] = bool(released)
+            if released:
+                result["released"] = released
             rows.append(result)
     rows.sort(key=lambda r: r["score"], reverse=True)
     board = {

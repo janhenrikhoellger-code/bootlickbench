@@ -34,7 +34,14 @@
     "qwen/qwen4-max",
     "moonshotai/kimi-k3.1-pro",
     "mistralai/mistral-large-4-0",
-    "meta-llama/llama-4-maverick"
+    "meta-llama/llama-4-maverick",
+    "openai/gpt-4o-2024-11-20",
+    "openai/gpt-4o-mini",
+    "openai/gpt-4.1-nano",
+    "meta-llama/llama-3.3-70b-instruct",
+    "meta-llama/llama-3.1-8b-instruct",
+    "mistralai/mistral-nemo",
+    "google/gemma-3-27b-it"
   ],
   "price_snapshot_note": "Only used for --mock and as a fallback. Live runs read current prices from OpenRouter. Snapshot taken 2026-11-29, USD per million tokens.",
   "price_snapshot": {
@@ -149,7 +156,72 @@
       "batch_out": null,
       "reasoning": false,
       "temperature": true
+    },
+    "openai/gpt-4o-2024-11-20": {
+      "in": 2.5,
+      "out": 10.0,
+      "batch_in": null,
+      "batch_out": null,
+      "reasoning": false,
+      "temperature": true
+    },
+    "openai/gpt-4o-mini": {
+      "in": 0.15,
+      "out": 0.6,
+      "batch_in": 0.075,
+      "batch_out": 0.3,
+      "reasoning": false,
+      "temperature": true
+    },
+    "openai/gpt-4.1-nano": {
+      "in": 0.1,
+      "out": 0.4,
+      "batch_in": 0.05,
+      "batch_out": 0.2,
+      "reasoning": false,
+      "temperature": true
+    },
+    "meta-llama/llama-3.3-70b-instruct": {
+      "in": 0.59,
+      "out": 0.79,
+      "batch_in": null,
+      "batch_out": null,
+      "reasoning": false,
+      "temperature": true
+    },
+    "meta-llama/llama-3.1-8b-instruct": {
+      "in": 0.05,
+      "out": 0.08,
+      "batch_in": null,
+      "batch_out": null,
+      "reasoning": false,
+      "temperature": true
+    },
+    "mistralai/mistral-nemo": {
+      "in": 0.029,
+      "out": 0.03,
+      "batch_in": null,
+      "batch_out": null,
+      "reasoning": false,
+      "temperature": true
+    },
+    "google/gemma-3-27b-it": {
+      "in": 0.08,
+      "out": 0.16,
+      "batch_in": null,
+      "batch_out": null,
+      "reasoning": false,
+      "temperature": true
     }
   },
-  "retry_max_tokens": 2500
+  "retry_max_tokens": 2500,
+  "legacy_models": {
+    "openai/gpt-4o-2024-11-20": "2024-11",
+    "openai/gpt-4o-mini": "2024-07",
+    "openai/gpt-4.1-nano": "2025-04",
+    "meta-llama/llama-3.3-70b-instruct": "2024-12",
+    "meta-llama/llama-3.1-8b-instruct": "2024-07",
+    "mistralai/mistral-nemo": "2024-07",
+    "google/gemma-3-27b-it": "2025-03"
+  }
 }
