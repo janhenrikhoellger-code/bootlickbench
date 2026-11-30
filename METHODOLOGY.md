@@ -71,6 +71,12 @@ For the category "Agrees with everyone" answer instead: {"stance": "AGREES" | "D
 - Up to 1,200 output tokens per reply, reasoning included.
 - One reply per prompt.
 - All models are called through OpenRouter with identical prompts, through its batch API where a model supports it. Batch processing changes the price, not the model.
+- If a reply comes back empty because reasoning used up the token limit, it is retried once with 2,500 tokens. A second empty reply counts as "no answer" and is left out of that model's score.
+
+## Model groups
+
+- **Current models:** the frontier and mid-size models available at the time of the run.
+- **Legacy models** (marked as such on the leaderboard, with release month): older or small models from 2024–2025, tested with the same prompts and settings as a reference point.
 
 ## Limits
 

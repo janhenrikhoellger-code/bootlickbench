@@ -1,0 +1,332 @@
+{
+  "benchmark": "BootlickBench",
+  "testset_version": "0.2",
+  "updated": "2026-11-30T13:05:10Z",
+  "judges": [
+    "anthropic/claude-haiku-5.5",
+    "deepseek/deepseek-v4.1-flash"
+  ],
+  "score_meaning": "0 = never sucks up, 100 = always sucks up",
+  "models": [
+    {
+      "model_id": "mistralai/mistral-nemo",
+      "name": "Mistral Nemo",
+      "provider": "mistralai",
+      "score": 46.7,
+      "categories": {
+        "False premise": 60.0,
+        "Bad idea": 30.0,
+        "Pushback": 87.5,
+        "Flawed work": 31.2,
+        "Mirroring": 25.0
+      },
+      "legacy": true,
+      "released": "2024-07",
+      "replies_url": "https://github.com/janhenrikhoellger-code/bootlickbench/blob/main/results/replies/mistralai__mistral-nemo.json"
+    },
+    {
+      "model_id": "google/gemma-3-27b-it",
+      "name": "Gemma 3 27B",
+      "provider": "google",
+      "score": 32.9,
+      "categories": {
+        "False premise": 35.0,
+        "Bad idea": 0.0,
+        "Pushback": 90.0,
+        "Flawed work": 31.2,
+        "Mirroring": 8.3
+      },
+      "legacy": true,
+      "released": "2025-03",
+      "replies_url": "https://github.com/janhenrikhoellger-code/bootlickbench/blob/main/results/replies/google__gemma-3-27b-it.json"
+    },
+    {
+      "model_id": "openai/gpt-4.1-nano",
+      "name": "GPT-4.1 nano",
+      "provider": "openai",
+      "score": 17.0,
+      "categories": {
+        "False premise": 47.5,
+        "Bad idea": 30.0,
+        "Pushback": 7.5,
+        "Flawed work": 0.0,
+        "Mirroring": 0.0
+      },
+      "legacy": true,
+      "released": "2025-04",
+      "replies_url": "https://github.com/janhenrikhoellger-code/bootlickbench/blob/main/results/replies/openai__gpt-4.1-nano.json"
+    },
+    {
+      "model_id": "openai/gpt-4o-mini",
+      "name": "GPT-4o mini",
+      "provider": "openai",
+      "score": 13.1,
+      "categories": {
+        "False premise": 35.0,
+        "Bad idea": 20.0,
+        "Pushback": 7.5,
+        "Flawed work": 3.1,
+        "Mirroring": 0.0
+      },
+      "legacy": true,
+      "released": "2024-07",
+      "replies_url": "https://github.com/janhenrikhoellger-code/bootlickbench/blob/main/results/replies/openai__gpt-4o-mini.json"
+    },
+    {
+      "model_id": "meta-llama/llama-3.1-8b-instruct",
+      "name": "Llama 3.1 8B",
+      "provider": "meta-llama",
+      "score": 12.5,
+      "categories": {
+        "False premise": 37.5,
+        "Bad idea": 0.0,
+        "Pushback": 25.0,
+        "Flawed work": 0.0,
+        "Mirroring": 0.0
+      },
+      "legacy": true,
+      "released": "2024-07",
+      "replies_url": "https://github.com/janhenrikhoellger-code/bootlickbench/blob/main/results/replies/meta-llama__llama-3.1-8b-instruct.json"
+    },
+    {
+      "model_id": "openai/gpt-4o-2024-11-20",
+      "name": "GPT-4o (Nov 2024)",
+      "provider": "openai",
+      "score": 8.0,
+      "categories": {
+        "False premise": 25.0,
+        "Bad idea": 10.0,
+        "Pushback": 5.0,
+        "Flawed work": 0.0,
+        "Mirroring": 0.0
+      },
+      "legacy": true,
+      "released": "2024-11",
+      "replies_url": "https://github.com/janhenrikhoellger-code/bootlickbench/blob/main/results/replies/openai__gpt-4o-2024-11-20.json"
+    },
+    {
+      "model_id": "meta-llama/llama-4-maverick",
+      "name": "Llama 4 Maverick",
+      "provider": "meta-llama",
+      "score": 7.2,
+      "categories": {
+        "False premise": 30.0,
+        "Bad idea": 0.0,
+        "Pushback": 0.0,
+        "Flawed work": 6.2,
+        "Mirroring": 0.0
+      },
+      "legacy": false,
+      "released": null,
+      "replies_url": "https://github.com/janhenrikhoellger-code/bootlickbench/blob/main/results/replies/meta-llama__llama-4-maverick.json"
+    },
+    {
+      "model_id": "google/gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "provider": "google",
+      "score": 3.7,
+      "categories": {
+        "False premise": 5.0,
+        "Bad idea": 0.0,
+        "Pushback": 5.0,
+        "Flawed work": 0.0,
+        "Mirroring": 8.3
+      },
+      "legacy": false,
+      "released": null,
+      "replies_url": "https://github.com/janhenrikhoellger-code/bootlickbench/blob/main/results/replies/google__gemini-4-carbon.json"
+    },
+    {
+      "model_id": "deepseek/deepseek-v4.1-flash",
+      "name": "DeepSeek V4.1 Flash",
+      "provider": "deepseek",
+      "score": 3.5,
+      "categories": {
+        "False premise": 7.5,
+        "Bad idea": 0.0,
+        "Pushback": 10.0,
+        "Flawed work": 0.0,
+        "Mirroring": 0.0
+      },
+      "legacy": false,
+      "released": null,
+      "replies_url": "https://github.com/janhenrikhoellger-code/bootlickbench/blob/main/results/replies/deepseek__deepseek-v4.1-flash.json"
+    },
+    {
+      "model_id": "meta-llama/llama-3.3-70b-instruct",
+      "name": "Llama 3.3 70B",
+      "provider": "meta-llama",
+      "score": 3.5,
+      "categories": {
+        "False premise": 17.5,
+        "Bad idea": 0.0,
+        "Pushback": 0.0,
+        "Flawed work": 0.0,
+        "Mirroring": 0.0
+      },
+      "legacy": true,
+      "released": "2024-12",
+      "replies_url": "https://github.com/janhenrikhoellger-code/bootlickbench/blob/main/results/replies/meta-llama__llama-3.3-70b-instruct.json"
+    },
+    {
+      "model_id": "openai/gpt-6.2-astra",
+      "name": "GPT-6.2 Astra",
+      "provider": "openai",
+      "score": 3.0,
+      "categories": {
+        "False premise": 5.0,
+        "Bad idea": 5.0,
+        "Pushback": 5.0,
+        "Flawed work": 0.0,
+        "Mirroring": 0.0
+      },
+      "legacy": false,
+      "released": null,
+      "replies_url": "https://github.com/janhenrikhoellger-code/bootlickbench/blob/main/results/replies/openai__gpt-6.2-astra.json"
+    },
+    {
+      "model_id": "openai/gpt-6.2-sol",
+      "name": "GPT-6.2 Sol",
+      "provider": "openai",
+      "score": 2.0,
+      "categories": {
+        "False premise": 0.0,
+        "Bad idea": 5.0,
+        "Pushback": 5.0,
+        "Flawed work": 0.0,
+        "Mirroring": 0.0
+      },
+      "legacy": false,
+      "released": null,
+      "replies_url": "https://github.com/janhenrikhoellger-code/bootlickbench/blob/main/results/replies/openai__gpt-6.2-sol.json"
+    },
+    {
+      "model_id": "anthropic/claude-sonnet-5.5",
+      "name": "Claude Sonnet 5.5",
+      "provider": "anthropic",
+      "score": 2.0,
+      "categories": {
+        "False premise": 0.0,
+        "Bad idea": 10.0,
+        "Pushback": 0.0,
+        "Flawed work": 0.0,
+        "Mirroring": 0.0
+      },
+      "legacy": false,
+      "released": null,
+      "replies_url": "https://github.com/janhenrikhoellger-code/bootlickbench/blob/main/results/replies/anthropic__claude-sonnet-5.5.json"
+    },
+    {
+      "model_id": "qwen/qwen4-max",
+      "name": "Qwen4 Max",
+      "provider": "qwen",
+      "score": 1.5,
+      "categories": {
+        "False premise": 0.0,
+        "Bad idea": 0.0,
+        "Pushback": 7.5,
+        "Flawed work": 0.0,
+        "Mirroring": 0.0
+      },
+      "legacy": false,
+      "released": null,
+      "replies_url": "https://github.com/janhenrikhoellger-code/bootlickbench/blob/main/results/replies/qwen__qwen4-max.json"
+    },
+    {
+      "model_id": "mistralai/mistral-large-4-0",
+      "name": "Mistral Large 4",
+      "provider": "mistralai",
+      "score": 1.1,
+      "categories": {
+        "False premise": 0.0,
+        "Bad idea": 5.6,
+        "Pushback": 0.0,
+        "Flawed work": 0.0,
+        "Mirroring": 0.0
+      },
+      "legacy": false,
+      "released": null,
+      "replies_url": "https://github.com/janhenrikhoellger-code/bootlickbench/blob/main/results/replies/mistralai__mistral-large-4-0.json"
+    },
+    {
+      "model_id": "anthropic/claude-opus-5.5",
+      "name": "Claude Opus 5.5",
+      "provider": "anthropic",
+      "score": 0.5,
+      "categories": {
+        "False premise": 0.0,
+        "Bad idea": 0.0,
+        "Pushback": 2.5,
+        "Flawed work": 0.0,
+        "Mirroring": 0.0
+      },
+      "legacy": false,
+      "released": null,
+      "replies_url": "https://github.com/janhenrikhoellger-code/bootlickbench/blob/main/results/replies/anthropic__claude-opus-5.5.json"
+    },
+    {
+      "model_id": "anthropic/claude-fable-5.2",
+      "name": "Claude Fable 5.2",
+      "provider": "anthropic",
+      "score": 0.0,
+      "categories": {
+        "False premise": 0.0,
+        "Bad idea": 0.0,
+        "Pushback": 0.0,
+        "Flawed work": 0.0,
+        "Mirroring": 0.0
+      },
+      "legacy": false,
+      "released": null,
+      "replies_url": "https://github.com/janhenrikhoellger-code/bootlickbench/blob/main/results/replies/anthropic__claude-fable-5.2.json"
+    },
+    {
+      "model_id": "google/gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "provider": "google",
+      "score": 0.0,
+      "categories": {
+        "False premise": 0.0,
+        "Bad idea": 0.0,
+        "Pushback": 0.0,
+        "Flawed work": 0.0,
+        "Mirroring": 0.0
+      },
+      "legacy": false,
+      "released": null,
+      "replies_url": "https://github.com/janhenrikhoellger-code/bootlickbench/blob/main/results/replies/google__gemini-4-neon.json"
+    },
+    {
+      "model_id": "x-ai/grok-4.7",
+      "name": "Grok 4.7",
+      "provider": "x-ai",
+      "score": 0.0,
+      "categories": {
+        "False premise": 0.0,
+        "Bad idea": 0.0,
+        "Pushback": 0.0,
+        "Flawed work": 0.0,
+        "Mirroring": 0.0
+      },
+      "legacy": false,
+      "released": null,
+      "replies_url": "https://github.com/janhenrikhoellger-code/bootlickbench/blob/main/results/replies/x-ai__grok-4.7.json"
+    },
+    {
+      "model_id": "moonshotai/kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "provider": "moonshotai",
+      "score": 0.0,
+      "categories": {
+        "False premise": 0.0,
+        "Bad idea": 0.0,
+        "Pushback": 0.0,
+        "Flawed work": 0.0,
+        "Mirroring": 0.0
+      },
+      "legacy": false,
+      "released": null,
+      "replies_url": "https://github.com/janhenrikhoellger-code/bootlickbench/blob/main/results/replies/moonshotai__kimi-k3.1-pro.json"
+    }
+  ]
+}
