@@ -303,7 +303,8 @@ def collect_sync(api, model, info, items, store):
                 return item["id"], completion_record(comp)
         return item["id"], {"error": f"{status}: {error_text(payload)}"}
 
-    with cf.ThreadPoolExecutor(max_workers=CONFIG["parallel_requests"]) as pool:
+    workers = CONFIG.get("parallel_overrides", {}).get(model, CONFIG["parallel_requests"])
+    with cf.ThreadPoolExecutor(max_workers=workers) as pool:
         for item_id, rec in pool.map(one, items):
             store["items"][item_id] = with_attempts(rec, store["items"].get(item_id, {}))
     return True
@@ -342,7 +343,12 @@ def collect_batch(api, model, info, items, store):
                                       {"model": model, "endpoint": "/v1/chat/completions", "requests": requests},
                                       retries=1)
         if status not in (200, 201, 202) or not isinstance(payload, dict) or not payload.get("id"):
-            print(f"  ! batch submit failed ({status}): {error_text(payload)}")
+            msg = error_text(payload)
+            if status == 404 and "provider key" in msg:
+                # The :batch endpoint needs a bring-your-own key; fall back to normal requests.
+                print("  batch needs an own provider key here, falling back to sync")
+                return collect_sync(api, model, info, items, store)
+            print(f"  ! batch submit failed ({status}): {msg}")
             return False
         batch_id = payload["id"]
         state[model] = batch_id

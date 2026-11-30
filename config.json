@@ -223,5 +223,8 @@
     "meta-llama/llama-3.1-8b-instruct": "2024-07",
     "mistralai/mistral-nemo": "2024-07",
     "google/gemma-3-27b-it": "2025-03"
+  },
+  "parallel_overrides": {
+    "openai/gpt-4o-2024-11-20": 1
   }
 }
